@@ -494,7 +494,8 @@ void patchInit(void)
 	 *     2. Adjusting lights in Air Base level along the diagonal lift
 	 *     3. Adjusting lights in Investigation level to restore missing lights
 	 *     4. Adjusting lights in Villa level to restore missing lights
-	 *     5. Removing repeated dialog in Infiltration outro
+	 *     5. Adjusting lights in Deep Sea Level opposite the first teleporter
+	 *     6. Removing repeated dialog in Infiltration outro
 	 */
 	if (fsGetModDir()) {
 		sysLogPrintf(LOG_NOTE, "skipping auto patches because --moddir is set");
