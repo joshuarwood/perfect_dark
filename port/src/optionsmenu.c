@@ -960,6 +960,19 @@ static MenuItemHandlerResult menuhandlerSplitscreenGlares(s32 operation, struct 
 	return 0;
 }
 
+static MenuItemHandlerResult menuhandlerEnhancedLightDistance(s32 operation, struct menuitem *item, union handlerdata *data)
+{
+	switch (operation) {
+	case MENUOP_GET:
+		return g_EnhancedLightDistance;
+	case MENUOP_SET:
+		g_EnhancedLightDistance = data->checkbox.value;
+		break;
+	}
+
+	return 0;
+}
+
 static MenuItemHandlerResult menuhandlerUncapTickrate(s32 operation, struct menuitem *item, union handlerdata *data)
 {
 	switch (operation) {
@@ -1201,6 +1214,14 @@ struct menuitem g_ExtendedVideoMenuItems[] = {
 		(uintptr_t)"Splitscreen Light Glares",
 		0,
 		menuhandlerSplitscreenGlares,
+	},
+	{
+		MENUITEMTYPE_CHECKBOX,
+		0,
+		MENUITEMFLAG_LITERAL_TEXT,
+		(uintptr_t)"Long Light Draw Distance",
+		0,
+		menuhandlerEnhancedLightDistance,
 	},
 	{
 		MENUITEMTYPE_SLIDER,
